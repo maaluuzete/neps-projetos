@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contato - Terra-média</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topo">
+		<div class="caixa">
+			<a href="index.html" id="logo">Terra-média</a>
+			<nav class="menu">
+				<ul>
+					<li><a href="index.html" class="link-menu">Início</a></li>
+					<li><a href="about.html" class="link-menu">Guia</a></li>
+					<li><a href="contact.html" class="link-menu">Contato</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="principal">
+		<section class="bloco">
+			<h1>Contato</h1>
+			<p id="aviso">Este formulário é apenas uma demonstração com dados fictícios. Nenhuma mensagem é salva ou enviada por e-mail.</p>
+
+			<form action="contact.html" method="get" class="formulario">
+				<div class="campo">
+					<label for="nome">Nome *</label>
+					<input type="text" id="nome" name="nome" required placeholder="Seu nome">
+				</div>
+
+				<div class="campo">
+					<label for="email">E-mail *</label>
+					<input type="email" id="email" name="email" required placeholder="seu@email.com">
+				</div>
+
+				<div class="campo">
+					<label for="msg">Mensagem *</label>
+					<textarea id="msg" name="msg" rows="5" required placeholder="Escreva sua mensagem..."></textarea>
+				</div>
+
+				<button type="submit" class="botao">Enviar</button>
+			</form>
+		</section>
+	</main>
+
+	<footer class="rodape">
+		<p>Guia da Terra-média</p>
+	</footer>
+</body>
+</html>

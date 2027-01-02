@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Nova Resenha - Estante Malu{% endblock %}
+
+{% block content %}
+	<h1 class="titulo-pagina">Formulário de Resenha</h1>
+
+	<form action="{{ url_for('add_book_post') }}" method="post" class="formulario">
+		<div class="campo">
+			<label for="titulo">Título *</label>
+			<input type="text" id="titulo" name="titulo" required placeholder="Ex: Mulherzinhas">
+		</div>
+
+		<div class="campo">
+			<label for="autor">Autor</label>
+			<input type="text" id="autor" name="autor" placeholder="Ex: Louisa May Alcott">
+		</div>
+
+		<div class="campo">
+			<label for="genero">Gênero</label>
+			<input type="text" id="genero" name="genero" placeholder="Ex: Romance">
+		</div>
+
+		<div class="campo">
+			<label for="capa">Endereço da capa (URL ou caminho)</label>
+			<input type="url" id="capa" name="capa" placeholder="https://exemplo.com/capa.jpg">
+		</div>
+
+		<div class="campo">
+			<label for="nota">Avaliação *</label>
+			<select id="nota" name="nota" required>
+				<option value="">Selecione uma nota</option>
+				<option value="1">1 - Ruim</option>
+				<option value="2">2 - Regular</option>
+				<option value="3">3 - Bom</option>
+				<option value="4">4 - Muito bom</option>
+				<option value="5">5 - Excelente</option>
+			</select>
+		</div>
+
+		<div class="campo">
+			<label for="data">Data da leitura</label>
+			<input type="date" id="data" name="data">
+		</div>
+
+		<div class="campo">
+			<label for="resenha">Resenha *</label>
+			<textarea id="resenha" name="resenha" rows="5" required placeholder="Escreva sua opinião sobre o livro..."></textarea>
+		</div>
+
+		<button type="submit" class="botao">Salvar resenha</button>
+	</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{% block title %}Estante Malu{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+	<header class="topo">
+		<div class="caixa-topo">
+			<a href="{{ url_for('index') }}" class="logo">Estante Malu</a>
+			<nav class="menu">
+				<a href="{{ url_for('index') }}" class="link-menu">Estante</a>
+				<a href="{{ url_for('add_book_form') }}" class="link-menu">Nova Resenha</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="principal">
+		{% block content %}{% endblock %}
+	</main>
+
+	<footer class="rodape">
+		<p>Estante Malu</p>
+	</footer>
+</body>
+</html>

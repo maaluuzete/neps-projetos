@@ -1,0 +1,299 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #fff5f8;
+	color: #3b232d;
+	line-height: 1.5;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.topo {
+	background-color: #f7c6d9;
+	color: #3b232d;
+	padding: 16px;
+}
+
+.caixa-topo {
+	max-width: 960px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.logo {
+	color: #3b232d;
+	text-decoration: none;
+	font-size: 1.4rem;
+	font-weight: bold;
+	padding: 4px 8px;
+	border-radius: 4px;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.logo:hover,
+.logo:focus-visible {
+	background-color: #f3a8c6;
+	color: #26141c;
+	outline: 2px solid #7a3e57;
+}
+
+.menu {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.link-menu {
+	color: #3b232d;
+	text-decoration: none;
+	padding: 6px 10px;
+	border-radius: 4px;
+	font-weight: bold;
+	transition: background-color 0.2s;
+}
+
+.link-menu:hover,
+.link-menu:focus-visible {
+	background-color: #f3a8c6;
+	outline: 2px solid #7a3e57;
+}
+
+.principal {
+	max-width: 960px;
+	width: 100%;
+	margin: 24px auto;
+	padding: 0 16px;
+	flex: 1;
+}
+
+.titulo-pagina {
+	font-size: 1.8rem;
+	margin-bottom: 8px;
+}
+
+.subtitulo {
+	color: #6b4554;
+	margin-bottom: 24px;
+}
+
+.grade-livros {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.card-livro {
+	background-color: #ffffff;
+	border: 1px solid #f2cad9;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(122, 62, 87, 0.12);
+	width: 220px;
+	transition: transform 0.2s;
+}
+
+.card-livro:hover,
+.card-livro:focus-within {
+	transform: translateY(-4px);
+}
+
+.link-card {
+	text-decoration: none;
+	color: inherit;
+	display: block;
+	border-radius: 8px;
+}
+
+.link-card:focus-visible {
+	outline: 3px solid #9e4f70;
+	outline-offset: -3px;
+}
+
+.capa-card {
+	width: 100%;
+	height: 300px;
+	object-fit: cover;
+	display: block;
+	border-radius: 8px 8px 0 0;
+}
+
+.info-card {
+	padding: 12px;
+}
+
+.titulo-card {
+	font-size: 1.1rem;
+	margin-bottom: 6px;
+}
+
+.nota-estrelas {
+	color: #d48806;
+	font-size: 1.2rem;
+	margin-bottom: 4px;
+}
+
+.texto-nota {
+	font-size: 0.9rem;
+	color: #5c3b48;
+}
+
+.link-voltar {
+	display: inline-block;
+	margin-bottom: 16px;
+	color: #7a3e57;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.link-voltar:hover,
+.link-voltar:focus-visible {
+	text-decoration: underline;
+	outline: 2px solid #7a3e57;
+}
+
+.detalhes-livro {
+	display: flex;
+	gap: 24px;
+	background-color: #ffffff;
+	border: 1px solid #f2cad9;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(122, 62, 87, 0.12);
+	padding: 20px;
+	align-items: flex-start;
+}
+
+.capa-detalhe {
+	width: 260px;
+	max-width: 100%;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+.texto-detalhe {
+	flex: 1;
+}
+
+.data-leitura {
+	color: #6b4554;
+	margin-bottom: 8px;
+}
+
+.resenha {
+	margin-top: 16px;
+}
+
+.resenha h2 {
+	margin-bottom: 8px;
+	font-size: 1.2rem;
+}
+
+.resenha p {
+	margin-bottom: 10px;
+}
+
+.formulario {
+	background-color: #ffffff;
+	border: 1px solid #f2cad9;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(122, 62, 87, 0.12);
+	padding: 20px;
+	max-width: 600px;
+}
+
+.campo {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 14px;
+}
+
+.campo label {
+	font-weight: bold;
+	margin-bottom: 4px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+	padding: 8px 10px;
+	border: 1px solid #e3b2c5;
+	border-radius: 4px;
+	font-size: 1rem;
+	font-family: inherit;
+	width: 100%;
+	background-color: #fffafc;
+	color: #3b232d;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+	outline: 2px solid #9e4f70;
+	border-color: #9e4f70;
+}
+
+.botao {
+	background-color: #e598b5;
+	color: #2e1821;
+	border: none;
+	padding: 10px 18px;
+	border-radius: 4px;
+	font-size: 1rem;
+	font-weight: bold;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.botao:hover,
+.botao:focus-visible {
+	background-color: #d67ea0;
+	outline: 2px solid #7a3e57;
+	outline-offset: 2px;
+}
+
+.rodape {
+	background-color: #f7c6d9;
+	color: #3b232d;
+	text-align: center;
+	padding: 16px;
+	margin-top: 24px;
+	font-weight: bold;
+}
+
+@media (max-width: 700px) {
+	.detalhes-livro {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.capa-detalhe {
+		width: 100%;
+		max-width: 300px;
+	}
+
+	.grade-livros {
+		justify-content: center;
+	}
+
+	.card-livro {
+		width: 100%;
+		max-width: 300px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.logo,
+	.link-menu,
+	.card-livro,
+	.botao {
+		transition: none;
+	}
+}

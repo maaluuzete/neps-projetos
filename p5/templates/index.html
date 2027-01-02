@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Estante Malu{% endblock %}
+
+{% block content %}
+	<h1 class="titulo-pagina">Livros Lidos</h1>
+	<p class="subtitulo">Clique em um livro para ler a resenha completa.</p>
+
+	<section class="grade-livros">
+		{% for livro in livros %}
+			<article class="card-livro">
+				<a href="{{ url_for('book_details', book_id=livro.id) }}" class="link-card">
+					{% if livro.capa_url %}
+						<img src="{{ livro.capa }}" alt="Capa do livro {{ livro.titulo }}" class="capa-card">
+					{% else %}
+						<img src="{{ url_for('static', filename=livro.capa) }}" alt="Capa do livro {{ livro.titulo }}" class="capa-card">
+					{% endif %}
+					<div class="info-card">
+						<h2 class="titulo-card">{{ livro.titulo }}</h2>
+						<p class="nota-estrelas" aria-label="Nota {{ livro.nota }} de 5 estrelas">{{ livro.estrelas }}</p>
+						<p class="texto-nota">Nota: {{ livro.nota }} de 5</p>
+					</div>
+				</a>
+			</article>
+		{% endfor %}
+	</section>
+{% endblock %}

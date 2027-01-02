@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+	{% if livro %}{{ livro.titulo }} - Estante Malu{% else %}Livro não encontrado - Estante Malu{% endif %}
+{% endblock %}
+
+{% block content %}
+	<a href="{{ url_for('index') }}" class="link-voltar">← Voltar para a estante</a>
+
+	{% if livro %}
+		<section class="detalhes-livro">
+			{% if livro.capa_url %}
+				<img src="{{ livro.capa }}" alt="Capa do livro {{ livro.titulo }}" class="capa-detalhe">
+			{% else %}
+				<img src="{{ url_for('static', filename=livro.capa) }}" alt="Capa do livro {{ livro.titulo }}" class="capa-detalhe">
+			{% endif %}
+
+			<div class="texto-detalhe">
+				<h1 class="titulo-pagina">{{ livro.titulo }}</h1>
+				{% if livro.autor %}
+					<p class="data-leitura">Autor(a): {{ livro.autor }}</p>
+				{% endif %}
+				{% if livro.genero %}
+					<p class="data-leitura">Gênero: {{ livro.genero }}</p>
+				{% endif %}
+				{% if livro.data_leitura %}
+					<p class="data-leitura">Lido em: {{ livro.data_leitura }}</p>
+				{% endif %}
+				<p class="nota-estrelas" aria-label="Nota {{ livro.nota }} de 5 estrelas">{{ livro.estrelas }}</p>
+				<p class="texto-nota">Avaliação: {{ livro.nota }} de 5 estrelas ({{ livro.descricao_nota }})</p>
+
+				<div class="resenha">
+					<h2>Resenha</h2>
+					{% for paragrafo in livro.resenha.split('\n\n') %}
+						{% if paragrafo.strip() %}
+							<p>{{ paragrafo.strip() }}</p>
+						{% endif %}
+					{% endfor %}
+				</div>
+			</div>
+		</section>
+	{% else %}
+		<section class="detalhes-livro">
+			<div class="texto-detalhe">
+				<h1 class="titulo-pagina">Livro não encontrado</h1>
+				<p class="texto-nota">O livro solicitado não existe na estante.</p>
+			</div>
+		</section>
+	{% endif %}
+{% endblock %}

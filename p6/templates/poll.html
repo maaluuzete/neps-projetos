@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Enquete - Terra-média</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+	<main class="caixa">
+		<h1>{{ enquete.pergunta }}</h1>
+
+		<form action="{{ url_for('votar') }}" method="post" class="formulario">
+			{% for opcao in enquete.opcoes %}
+				<label class="opcao">
+					<input type="radio" name="opcao" value="{{ opcao.id }}" required>
+					<span>{{ opcao.texto }}</span>
+				</label>
+			{% endfor %}
+			<button type="submit" class="botao">Votar</button>
+		</form>
+
+		<section class="resultados">
+			<h2>Resultados</h2>
+			{% for item in resultados %}
+				<div class="linha-resultado">
+					<div class="topo-resultado">
+						<span>{{ item.texto }}</span>
+						<span>{{ item.votos }} {% if item.votos == 1 %}voto{% else %}votos{% endif %} ({{ item.porcentagem }}%)</span>
+					</div>
+					<div class="barra-fundo">
+						<div class="barra-preenchida" style="width: {{ item.porcentagem }}%;"></div>
+					</div>
+				</div>
+			{% endfor %}
+		</section>
+	</main>
+</body>
+</html>
